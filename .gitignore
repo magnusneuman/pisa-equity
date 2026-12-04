@@ -1,0 +1,9 @@
+# Raw OECD files and parsed microdata are not redistributed
+raw/
+data/df*.csv
+# Run outputs
+logs/
+figs/diagnostics/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store

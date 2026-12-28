@@ -29,6 +29,7 @@ values (Rubin's rules). See the Methods section of the paper.
 | `run_all.py` | Builds the cached equity tables in `data/` (all students and each subgroup, every cycle) and the discretisation sweeps. |
 | `plot_style.py` | Shared figure style. |
 | `reproduce.sh` | Runs the whole pipeline in the right order. |
+| `demo/` | A small simulated dataset and a demo that runs in a few seconds. |
 | `notebooks/` | Analysis scripts in Jupytext percent format (open as notebooks in VS Code or JupyterLab with Jupytext, or run with `python`). |
 
 ## Which script makes what
@@ -80,22 +81,95 @@ syntax files. From 2015 the files are in SPSS format.
 redrawn without the microdata. The parsed microdata
 `data/df{year}.csv` (about 4 GB) are not included.
 
-## Running
+## System requirements
 
-Requirements: Python 3.10 or later with the packages in
-`requirements.txt`, and a LaTeX installation, because the figures use
-LaTeX for text (`text.usetex`).
+- Python 3.10 or later. The packages and the versions we used are in
+  `requirements.txt`: numpy 1.26.4, pandas 2.2.3, scipy 1.15.3,
+  scikit-learn 1.7.2, matplotlib 3.10.1 and pyreadstat 1.3.1.
+- A LaTeX installation, because the figures use LaTeX for text
+  (`text.usetex`). The demo does not need it.
+- Tested on macOS 14.2.1 with Python 3.10.6, on a laptop with an Apple
+  M1 Max processor and 32 GB of memory.
+- No special hardware. The full run from the raw files needs about 4 GB
+  of free disk space for the parsed files, plus the raw files.
+
+## Installation
 
 ```
+git clone https://github.com/magnusneuman/pisa-equity.git
+cd pisa-equity
+python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+```
+
+This takes about half a minute with a fast internet connection. LaTeX is
+installed separately (for example MacTeX or TeX Live).
+
+## Demo
+
+```
+python demo/demo.py
+```
+
+The demo runs in a few seconds and needs no PISA data. It uses
+`demo/demo_data.csv`, a simulated dataset with 4,800 made-up students in
+four made-up systems, in the same format as the parsed PISA 2022 file. It
+prints $E_c$, the mean score and the regression slope with their standard
+errors, and $E_c$ for girls and boys separately:
+
+```
+            E_c  E_c_se  mean_score  mean_score_se     beta  beta_se  E_c_female  E_c_male
+country
+AAA      0.9967  0.0020    539.5068         3.4413  13.1417   3.2174      0.9976    0.9930
+BBB      0.9502  0.0050    520.1340         3.8794  48.5552   2.1378      0.9478    0.9512
+CCC      0.9971  0.0020    371.1727         3.8228   9.5268   2.2025      0.9963    0.9972
+DDD      0.9788  0.0038    463.1956         4.1538  33.0827   2.2493      0.9557    0.9933
+
+Same as expected_output.csv: yes
+```
+
+$E_c$ is close to 1 in AAA and CCC, where socioeconomic status hardly
+matters for the score, although their mean scores are very different. It
+is lowest in BBB, where the link is strong. In DDD the link is stronger
+for girls than for boys, so $E_c$ is lower for girls. The last line says
+whether the result agrees with `demo/expected_output.csv`.
+`demo/make_demo_data.py` is the script that simulated the data.
+
+## Use on your own data
+
+`python demo/demo.py my_data.csv` runs the same analysis on another file.
+It needs one row per student and these columns:
+
+| Column | Content |
+|---|---|
+| `CNT` | country or system |
+| `ESCS` | socioeconomic status |
+| `GENDER` | 1 = female, 2 = male |
+| `PV1MATH` … `PV10MATH` | plausible values of the score |
+| `W_FSTUWT` | student weight |
+| `W_FSTURWT1` … `W_FSTURWT80` | replicate weights (Fay's method, factor 0.5) |
+
+For other layouts, call the functions in `equity.py` directly.
+
+## Reproducing the paper
+
+Without the microdata, from the tables in `data/` (Figs. 2–8, under a
+minute):
+
+```
+./reproduce.sh --cached
+```
+
+With the raw OECD files (everything, about an hour on the laptop above):
+
+```
 ./reproduce.sh                 # everything, from the raw files
 ./reproduce.sh --skip-parse    # if data/df{year}.csv already exist
 ```
 
 To run one script, run it from inside `notebooks/`, for example
 `cd notebooks && python 03_equity_index.py`. Figures are written to
-`figs/paper/`. A full run from the raw files takes about an hour on a
-recent laptop.
+`figs/paper/`.
 
 Scripts reuse cached tables in `data/` when they exist. Delete a
 cached file to recompute it.

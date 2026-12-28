@@ -291,6 +291,12 @@ fig.legend(handles, labels, loc="lower center", ncol=4, frameon=False,
 plt.tight_layout(rect=[0, 0.08, 1, 1])
 panel_labels(fig, axes)
 plt.savefig("../figs/paper/ses_components.pdf")
+
+# %%
+# Everything below reads the parsed microdata. Without it, stop here.
+if not os.path.exists(f"{DATA}/df2022.csv"):
+    print("Fig. 6 done. No microdata in data/, so the remaining sections are skipped.")
+    sys.exit(0)
 plt.show()
 print(div_idx.round(1).to_string())
 

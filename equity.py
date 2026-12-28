@@ -1,12 +1,12 @@
 """
 Information-theoretic equity index and supporting utilities.
 
-The equity index ``E_c`` for country ``c`` is the mean Jensen-Shannon
-divergence between the conditional score distributions ``P_c(s | ESCS=g)``
-for each ESCS group ``g`` and the country's marginal score distribution
-``P_c(s) = sum_g P_c(s, g)``. ``E_c`` is 0 when achievement is
-independent of socioeconomic background, and grows as the stratification
-by ESCS becomes stronger.
+The equity index ``E_c`` for country ``c`` is one minus the mean
+Jensen-Shannon divergence between the conditional score distributions
+``P_c(s | ESCS=g)`` for each ESCS group ``g`` and the country's marginal
+score distribution ``P_c(s) = sum_g P_c(s, g)``. ``E_c`` is 1 when
+achievement is independent of socioeconomic background, and falls as the
+stratification by ESCS becomes stronger.
 
 Binning convention. The score axis uses GLOBAL quantile cut-offs
 (common across all countries in a cycle), so ``high score`` means the

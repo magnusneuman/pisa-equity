@@ -89,7 +89,9 @@ redrawn without the microdata. The parsed microdata
 - A LaTeX installation, because the figures use LaTeX for text
   (`text.usetex`). The demo does not need it.
 - Tested on macOS 14.2.1 with Python 3.10.6, on a laptop with an Apple
-  M1 Max processor and 32 GB of memory.
+  M1 Max processor and 32 GB of memory. The demo and
+  `./reproduce.sh --cached` also run on Linux with Python 3.10 (in a Code
+  Ocean capsule).
 - No special hardware. The full run from the raw files needs about 4 GB
   of free disk space for the parsed files, plus the raw files.
 
@@ -103,7 +105,12 @@ pip install -r requirements.txt
 ```
 
 This takes about half a minute with a fast internet connection. LaTeX is
-installed separately (for example MacTeX or TeX Live).
+installed separately (for example MacTeX or TeX Live). On Debian or Ubuntu,
+these packages are enough:
+
+```
+sudo apt-get install texlive-latex-extra texlive-fonts-recommended cm-super dvipng
+```
 
 ## Demo
 

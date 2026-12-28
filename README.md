@@ -51,8 +51,9 @@ Figure numbers refer to the paper.
 
 ## Data
 
-The PISA microdata are free to download from the OECD
-(<https://www.oecd.org/pisa/data/>) but are not included here. Put the
+The PISA microdata are not included here. Each user has to register with
+the OECD (<https://www.oecd.org/pisa/data/>) and download them
+personally. Put the
 files in `raw/` (or set `PISA_RAW_DIR`), one folder per cycle, with the
 file names the OECD uses:
 
